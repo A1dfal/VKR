@@ -1,0 +1,45 @@
+test_alias_withdrawal_pagination (test_review.Acceptance.test_alias_withdrawal_pagination)
+Две записи с общим псевдонимом составляют одну находку; переключение withdrawn не теряется. ... ok
+test_attestation_priority_and_scope (test_review.Acceptance.test_attestation_priority_and_scope)
+Только точное прямо указанное сообщение о выпуске даёт верхний приоритет. ... ok
+test_case_appendix_a (test_review.Acceptance.test_case_appendix_a)
+Ручной эталон приложения А: значения, источник решения и граница 9/10. ... ok
+test_case_cli (test_review.Acceptance.test_case_cli)
+Две страницы истории; три полученные оценки принадлежат другому SHA. ... ok
+test_component_identity_and_inventory (test_review.Acceptance.test_component_identity_and_inventory)
+Ошибочная версия, диапазон и неизвестная ссылка не становятся точным запросом OSV. ... ok
+test_concentration_threshold (test_review.Acceptance.test_concentration_threshold)
+При пороге 9 вместо 10 меняется только пояснение о сопровождении. ... ok
+test_deduplication_authors_zero_denominator (test_review.Acceptance.test_deduplication_authors_zero_denominator)
+Дубликат SHA не увеличивает счётчик. При нуле коммитов User доля не задаётся. ... ok
+test_empty_period_preceding_commit (test_review.Acceptance.test_empty_period_preceding_commit)
+Давность при пустом периоде получается из предшествующего коммита. ... ok
+test_exports_and_replay (test_review.Acceptance.test_exports_and_replay)
+Просмотр, видимое содержание HTML, структурированный экспорт и повторный расчёт согласованы. ... ok
+test_moving_branch (test_review.Acceptance.test_moving_branch)
+После смещения условной ветви старый запуск сохраняет исходный SHA, история запрашивается по SHA. ... ok
+test_not_applicable_with_proof (test_review.Acceptance.test_not_applicable_with_proof)
+Неприменимость требует документированного основания для выбранного объекта. ... ok
+test_one_vulnerability_changes_verdict (test_review.Acceptance.test_one_vulnerability_changes_verdict)
+Меняется только содержание ответа OSV: появился действующий идентификатор одной версии. ... ok
+test_osv_adapter_paginates (test_review.Acceptance.test_osv_adapter_paginates)
+Адаптер запрашивает продолжение по токену и получает полную запись по идентификатору. ... ok
+test_partial_history (test_review.Acceptance.test_partial_history)
+При ошибке второй страницы результаты первой остаются частичными. ... ok
+test_refinement_and_integrity (test_review.Acceptance.test_refinement_and_integrity)
+Уточнение образует новый запуск; подмена сохранённого файла блокирует перерасчёт. ... ok
+test_scorecard_date_and_exact_score (test_review.Acceptance.test_scorecard_date_and_exact_score)
+Тот же SHA после даты среза не заменяет измерение за период; оценка 8 действует только в области проверки. ... ok
+test_traceability (test_review.Acceptance.test_traceability)
+Каждое действие приводит к факту и исходному файлу; ссылки разрешаются. ... ok
+test_extra_package_is_not_a_bill_of_materials (test_sources.SourceChecks.test_extra_package_is_not_a_bill_of_materials)
+Отдельно названный пакет не восполняет отсутствующий SBOM выпуска. ... ok
+test_real_osv_alias_sample (test_sources.SourceChecks.test_real_osv_alias_sample)
+Реальный отдельный запрос: шесть исходных идентификаторов описывают три группы. ... ok
+test_tag_object_is_unambiguous (test_sources.SourceChecks.test_tag_object_is_unambiguous)
+При публикации используется полный путь refs/tags, даже если есть одноимённая ветвь. ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.238s
+
+OK

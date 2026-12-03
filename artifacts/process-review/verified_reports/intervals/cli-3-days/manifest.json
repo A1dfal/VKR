@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "settings": {
+    "days": 3,
+    "pause_days": 180,
+    "concentration": 80,
+    "minimum": 10,
+    "maintenance": true,
+    "repo": "cli/cli",
+    "ref": "v2.106.0",
+    "anchor": "release",
+    "captured": "2026-11-30T18:19:52Z",
+    "project_id": 212613049,
+    "sha": "529111a21612ff1e29dc45e567a157df24e0e243",
+    "end": "2026-11-25T22:48:46Z",
+    "start": "2026-11-22T22:48:46Z",
+    "tag": "v2.106.0"
+  },
+  "sources": {
+    "project": {
+      "url": "https://api.github.com/repos/cli/cli",
+      "status": 200,
+      "group": "github",
+      "seen": "2026-11-30T18:20:00Z",
+      "error": "",
+      "file": "project.json",
+      "sha256": "7ca6e478f9a52c795d4813045b9f1e53a3cd77faabf7a7a1fd5b5e41b2d96d19",
+      "size": 5687,
+      "next_page": false
+    },
+    "release": {
+      "url": "https://api.github.com/repos/cli/cli/releases/tags/v2.106.0",
+      "status": 200,
+      "group": "github",
+      "seen": "2026-11-30T18:20:05Z",
+      "error": "",
+      "file": "release.json",
+      "sha256": "b3fc0a0ee9f5d2a21e70f26a51ebfc8c76ac67140ec7671355503a3ebcedfff1",
+      "size": 43907,
+      "next_page": false
+    },
+    "target": {
+      "url": "https://api.github.com/repos/cli/cli/commits/refs%2Ftags%2Fv2.106.0",
+      "status": 200,
+      "group": "github",
+      "seen": "2026-11-30T18:20:11Z",
+      "error": "",
+      "file": "target.json",
+      "sha256": "d951f5fd738f9c63602e62908348c8ad1e3b418939b467f3f3c74ebe39e03b69",
+      "size": 14699,
+      "next_page": false
+    },
+    "history-1": {
+      "url": "https://api.github.com/repos/cli/cli/commits?sha=529111a21612ff1e29dc45e567a157df24e0e243&since=2026-11-22T22%3A48%3A46Z&until=2026-11-25T22%3A48%3A46Z&per_page=100&page=1",
+      "status": 200,
+      "group": "history",
+      "seen": "2026-11-30T18:20:21Z",
+      "error": "",
+      "file": "history-1.json",
+      "sha256": "a47d410096e3257373ba47edb4216aab8d16a100aacdf75433142b21e8b754f7",
+      "size": 182367,
+      "next_page": false
+    },
+    "scorecard": {
+      "url": "https://api.scorecard.dev/projects/github.com/cli/cli",
+      "status": 200,
+      "group": "scorecard",
+      "seen": "2026-11-30T18:20:27Z",
+      "error": "",
+      "file": "scorecard.json",
+      "sha256": "4644158bab89af59fbdf5658a185c05dff3d610f193a35ecec571a5a1d8e7b8a",
+      "size": 12532,
+      "next_page": false
+    }
+  }
+}

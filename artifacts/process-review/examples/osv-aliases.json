@@ -1,0 +1,115 @@
+{
+  "note": "Отдельная проверка объединения записей по псевдонимам. Приведены поля, использованные при проверке; исходные описания не включены. Пакет не приписывается исследуемым выпускам.",
+  "url": "https://api.osv.dev/v1/querybatch",
+  "query": {
+    "queries": [
+      {
+        "package": {
+          "purl": "pkg:pypi/jinja2@3.1.4"
+        }
+      }
+    ]
+  },
+  "seen": "2026-11-30T13:29:24Z",
+  "response": {
+    "results": [
+      {
+        "vulns": [
+          {
+            "id": "GHSA-cpwx-vrp4-4pq7",
+            "modified": "2026-11-18T00:45:13.756181Z"
+          },
+          {
+            "id": "GHSA-gmj6-6f8f-6699",
+            "modified": "2026-09-10T03:50:56.152882Z"
+          },
+          {
+            "id": "GHSA-q2x7-8rv6-6q7h",
+            "modified": "2026-09-10T03:50:21.662855Z"
+          },
+          {
+            "id": "PYSEC-2026-1471",
+            "modified": "2026-07-07T17:46:43.358335Z"
+          },
+          {
+            "id": "PYSEC-2026-1472",
+            "modified": "2026-07-07T17:46:46.013371Z"
+          },
+          {
+            "id": "PYSEC-2026-1475",
+            "modified": "2026-07-07T17:46:13.842466Z"
+          }
+        ]
+      }
+    ]
+  },
+  "response_sha256": "43980fa72c403a13dad3e1339661f27abb2175e35ed8392a29f747c9c4eb30e2",
+  "records": [
+    {
+      "id": "GHSA-cpwx-vrp4-4pq7",
+      "aliases": [
+        "CVE-2025-27516",
+        "PYSEC-2026-1471"
+      ],
+      "withdrawn": null,
+      "url": "https://api.osv.dev/v1/vulns/GHSA-cpwx-vrp4-4pq7",
+      "seen": "2026-11-30T13:29:28Z",
+      "response_sha256": "a86d9314fbe6f2b87747f4bc06b20c57d78243ea9a2a7a3ed60f74f34c6fd414"
+    },
+    {
+      "id": "GHSA-gmj6-6f8f-6699",
+      "aliases": [
+        "CVE-2024-56201",
+        "PYSEC-2026-1472"
+      ],
+      "withdrawn": null,
+      "url": "https://api.osv.dev/v1/vulns/GHSA-gmj6-6f8f-6699",
+      "seen": "2026-11-30T13:29:32Z",
+      "response_sha256": "9ebf6171c8cdf6a9262aec97d4cf79910cdee9c63fcc3b42a9aec4d543f734e4"
+    },
+    {
+      "id": "GHSA-q2x7-8rv6-6q7h",
+      "aliases": [
+        "CVE-2024-56326",
+        "PYSEC-2026-1475"
+      ],
+      "withdrawn": null,
+      "url": "https://api.osv.dev/v1/vulns/GHSA-q2x7-8rv6-6q7h",
+      "seen": "2026-11-30T13:29:36Z",
+      "response_sha256": "f6c01905e9817e42e56336e32b216076692517d49fa983f80934611d1953816f"
+    },
+    {
+      "id": "PYSEC-2026-1471",
+      "aliases": [
+        "CVE-2025-27516",
+        "GHSA-cpwx-vrp4-4pq7"
+      ],
+      "withdrawn": null,
+      "url": "https://api.osv.dev/v1/vulns/PYSEC-2026-1471",
+      "seen": "2026-11-30T13:29:41Z",
+      "response_sha256": "07442bd6243e4593b68d5dc3a8aa62ea1c9e64bee758beca1f8049e240aabb12"
+    },
+    {
+      "id": "PYSEC-2026-1472",
+      "aliases": [
+        "CVE-2024-56201",
+        "GHSA-gmj6-6f8f-6699"
+      ],
+      "withdrawn": null,
+      "url": "https://api.osv.dev/v1/vulns/PYSEC-2026-1472",
+      "seen": "2026-11-30T13:29:45Z",
+      "response_sha256": "fd8f755dc1827cc3b6e144f38585e2057048107e264b39f509d90edee3cfa7f5"
+    },
+    {
+      "id": "PYSEC-2026-1475",
+      "aliases": [
+        "CVE-2024-56326",
+        "GHSA-q2x7-8rv6-6q7h"
+      ],
+      "withdrawn": null,
+      "url": "https://api.osv.dev/v1/vulns/PYSEC-2026-1475",
+      "seen": "2026-11-30T13:29:49Z",
+      "response_sha256": "a8eff87ae0fa4cc85881a9c05b06f596f0a6906953bae39da3e4b23211b24925"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "settings": {
+    "days": 180,
+    "pause_days": 180,
+    "concentration": 80,
+    "minimum": 10,
+    "maintenance": true,
+    "repo": "OpenSecOps-Org/Foundation-limit-log-group-retention",
+    "project_id": 961336501,
+    "ref": "v1.2.1",
+    "tag": "v1.2.1",
+    "sha": "4a953effca085d7e13d97018d11ebc939f5d5d44",
+    "start": "2026-05-01T15:50:18Z",
+    "end": "2026-10-28T15:50:18Z",
+    "anchor": "release",
+    "captured": "2026-11-30",
+    "note": "Сохранённый срез приложения А. Для части исходных ответов зафиксирован день сбора без точного времени."
+  },
+  "sources": {
+    "project": {
+      "url": "https://api.github.com/repos/OpenSecOps-Org/Foundation-limit-log-group-retention",
+      "status": 200,
+      "group": "github",
+      "seen": "2026-11-30",
+      "error": "",
+      "file": "project.json",
+      "sha256": "d5b7677b139937b1769db9c237a7ef40d71935f9d23f8830f45ca35dd205bb1b",
+      "size": 7834
+    },
+    "target": {
+      "url": "https://api.github.com/repos/OpenSecOps-Org/Foundation-limit-log-group-retention/commits/v1.2.1",
+      "status": 200,
+      "group": "github",
+      "seen": "2026-11-30",
+      "error": "",
+      "file": "target.json",
+      "sha256": "7d6bbec82078b8a1870075fdd87f3a7d7083b6c46f996827dbf36c443042cf41",
+      "size": 10486
+    },
+    "release": {
+      "url": "https://api.github.com/repos/OpenSecOps-Org/Foundation-limit-log-group-retention/releases/tags/v1.2.1",
+      "status": 200,
+      "group": "github",
+      "seen": "2026-11-30",
+      "error": "",
+      "file": "release.json",
+      "sha256": "70a5db81347ef1df2a916f61d3bf224fbe2b089d4f2d4603a22e322820534f3c",
+      "size": 12593
+    },
+    "history-1": {
+      "url": "https://api.github.com/repos/OpenSecOps-Org/Foundation-limit-log-group-retention/commits?sha=4a953effca085d7e13d97018d11ebc939f5d5d44&since=2026-05-01T15%3A50%3A18Z&until=2026-10-28T15%3A50%3A18Z&per_page=100",
+      "status": 200,
+      "group": "history",
+      "seen": "2026-11-30",
+      "error": "",
+      "file": "history-1.json",
+      "sha256": "09381f41e8597b8b72eb9ecb3d220f77e95853f0493622cd8be1b42f2d5db2ec",
+      "size": 37992,
+      "next_page": false
+    },
+    "scorecard": {
+      "url": "https://api.scorecard.dev/projects/github.com/opensecops-org/foundation-limit-log-group-retention",
+      "status": 404,
+      "group": "scorecard",
+      "seen": "2026-11-30T12:54:54Z",
+      "error": "HTTP 404",
+      "file": "scorecard.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "sbom": {
+      "url": "https://github.com/OpenSecOps-Org/Foundation-limit-log-group-retention/releases/download/v1.2.1/Foundation-limit-log-group-retention-v1.2.1-sbom.cdx.json",
+      "status": 200,
+      "group": "sbom",
+      "seen": "2026-11-30",
+      "error": "",
+      "file": "sbom.json",
+      "sha256": "afc6eea573d8fab08232198e11f9ebd57afd22e59f3e6a46bb6e489777cbe2be",
+      "size": 8208
+    },
+    "osv-batch-1": {
+      "url": "https://api.osv.dev/v1/querybatch",
+      "status": 200,
+      "group": "osv",
+      "seen": "2026-11-30",
+      "error": "",
+      "file": "osv-batch-1.json",
+      "sha256": "50d84bd72e4e0ecb5cf1e4bcc4fc2b4938e877db957aabbc8841cf29ef4afac0",
+      "size": 78,
+      "query": {
+        "queries": [
+          {
+            "package": {
+              "purl": "pkg:pypi/boto3@1.42.94"
+            }
+          },
+          {
+            "package": {
+              "purl": "pkg:pypi/botocore@1.42.97"
+            }
+          },
+          {
+            "package": {
+              "purl": "pkg:pypi/jmespath@1.1.0"
+            }
+          },
+          {
+            "package": {
+              "purl": "pkg:pypi/python-dateutil@2.9.0.post0"
+            }
+          },
+          {
+            "package": {
+              "purl": "pkg:pypi/s3transfer@0.16.1"
+            }
+          },
+          {
+            "package": {
+              "purl": "pkg:pypi/six@1.17.0"
+            }
+          },
+          {
+            "package": {
+              "purl": "pkg:pypi/urllib3@2.8.0"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
