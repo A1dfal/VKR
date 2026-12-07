@@ -74,6 +74,7 @@ class SourceChecks(unittest.TestCase):
             b0.settings["tag"],
             days=180,
             anchor="release",
+            sbom=b0.bodies["sbom"],
             reader=rd,
         )
         self.assertIn("refs%2Ftags%2Fv1.2.1", urls["target"])

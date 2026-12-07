@@ -3,9 +3,9 @@ from pathlib import Path
 
 import streamlit as st
 
-from process_review.analyze import GOOD, STOP
+from process_review.analyze import GOOD, LOST, PART, STOP
 from process_review.collect import collect
-from process_review.evidence import Bundle, url_ok
+from process_review.evidence import DEFAULTS, Bundle, url_ok
 from process_review.export import html_report, json_report
 from process_review.storage import Store
 
@@ -46,15 +46,23 @@ elif page == "Новый анализ":
         "Укажите состояние публичного проекта, которое вы собираетесь использовать."
     )
     with st.form("collect"):
-        l, r = st.columns([3, 2])
-        repo = l.text_input("Репозиторий GitHub", placeholder="владелец/проект")
-        ref = r.text_input("Метка, ветвь или полный SHA", placeholder="v1.2.1")
-        l, r = st.columns(2)
-        anchor = l.selectbox("Конец периода", ["Момент сбора", "Публикация выпуска"])
-        days = r.number_input("Длительность периода, дней", 1, 730, 180)
-        sbom = st.file_uploader(
-            "Состав компонентов — CycloneDX JSON 1.6", type=["json"]
+        left, right = st.columns([3, 2])
+        repo = left.text_input("Репозиторий GitHub", placeholder="владелец/проект")
+        ref = right.text_input("Метка, ветвь или полный SHA", placeholder="v1.2.1")
+        left, right = st.columns(2)
+        anchor = left.selectbox("Конец периода", ["Момент сбора", "Публикация выпуска"])
+        days = right.number_input("Длительность периода, дней", 1, 730, 180)
+        st.caption(
+            "Для опубликованного выпуска программа ищет SBOM среди его файлов. "
+            "Если подходящего файла нет или есть несколько вариантов, его можно загрузить вручную."
         )
+        with st.expander("Загрузить SBOM вручную"):
+            sbom = st.file_uploader(
+                "Состав компонентов: CycloneDX JSON 1.6", type=["json"]
+            )
+            st.caption(
+                "Загруженный файл будет использован вместо автоматического поиска."
+            )
         with st.expander("Проверить отдельно известный пакет"):
             left, mid, right = st.columns(3)
             eco = left.selectbox(
@@ -73,9 +81,10 @@ elif page == "Новый анализ":
             pkgname = mid.text_input("Название пакета")
             pkgver = right.text_input("Точная версия пакета")
             pkgurl = st.text_input("Ссылка, связывающая пакет с объектом")
-        with st.expander("Сведения о составе и параметры сопровождения"):
+        with st.expander("Дополнительные сведения о составе"):
             st.caption(
-                "Для файла издателя проверяется контрольная сумма из выпуска GitHub. Для другого файла можно указать источник, подтверждающий связь с выбранным коммитом."
+                "Для файла издателя проверяется контрольная сумма из выпуска GitHub. "
+                "Если вы загружаете другой файл вручную, укажите источник, подтверждающий связь с выбранным коммитом."
             )
             proof = st.text_input(
                 "Ссылка, подтверждающая связь переданного SBOM и объекта"
@@ -84,12 +93,24 @@ elif page == "Новый анализ":
             none_url = st.text_input(
                 "Ссылка на подтверждение отсутствия внешних компонентов"
             )
+        with st.expander("Пороги рекомендаций"):
+            st.caption(
+                "Доля рассчитывается по истории GitHub. Рекомендация о концентрации "
+                "вклада появляется, когда достигнуты и порог доли, и минимум "
+                "коммитов пользователей."
+            )
             a, c, k = st.columns(3)
-            percent = a.number_input("Доля ведущего автора, %", 1, 100, 80)
-            minimum = c.number_input("Минимум коммитов User", 1, 10000, 10)
-            pause = k.number_input("Пауза, дней", 1, 1000, 180)
+            concentration = a.number_input(
+                "Порог доли ведущего автора, %", 1, 100, DEFAULTS["concentration"]
+            )
+            minimum = c.number_input(
+                "Минимум коммитов пользователей", 1, 10000, DEFAULTS["minimum"]
+            )
+            pause = k.number_input(
+                "Порог перерыва, дней", 1, 1000, DEFAULTS["pause_days"]
+            )
             maintenance = st.checkbox(
-                "Дальнейшее сопровождение существенно", value=True
+                "Учитывать перерыв в изменениях", value=DEFAULTS["maintenance"]
             )
         go = st.form_submit_button("Собрать и рассчитать", type="primary")
     if go:
@@ -121,7 +142,7 @@ elif page == "Новый анализ":
                     settings=dict(
                         pause_days=pause,
                         minimum=minimum,
-                        concentration=percent,
+                        concentration=concentration,
                         maintenance=maintenance,
                     ),
                 )
@@ -143,7 +164,8 @@ if rid:
     r = db.report(rid)
     s = r["settings"]
     oset = {o["id"]: o for o in r["observations"]}
-    h = oset["history"]["values"]
+    history = oset["history"]
+    h = history["values"]
     st.divider()
     st.header(s["repo"] + " · " + s["ref"])
     st.caption(
@@ -158,13 +180,45 @@ if rid:
     )(r["verdict"])
     tabs = st.tabs(["Обзор", "Наблюдения", "Источники", "Экспорт и повторный расчёт"])
     with tabs[0]:
-        a, c, k = st.columns(3)
-        a.metric("Коммиты в периоде", h["count"])
-        c.metric("Авторы User", h["users"])
-        k.metric(
-            "Доля ведущего автора",
-            f"{h['share']:.1f} %" if h["share"] is not None else "—",
+        sbom_search = oset["composition"]["values"].get("sbom_search")
+        if sbom_search:
+            if sbom_search["state"] == "downloaded":
+                st.caption(sbom_search["fact"])
+            else:
+                st.info(sbom_search["fact"])
+                if sbom_search["state"] == "ambiguous":
+                    names = sbom_search["files"]
+                    st.text(
+                        "\n".join(names[:5])
+                        + (f"\nЕщё файлов: {len(names) - 5}" if len(names) > 5 else "")
+                    )
+                st.link_button(
+                    "Открыть выпуск на GitHub", r["sources"]["sbom-search"]["url"]
+                )
+        if history["state"] == PART:
+            st.warning(
+                "История получена частично. Показатели ниже рассчитаны "
+                "только по доступным записям."
+            )
+        elif history["state"] == LOST:
+            st.warning("История изменений недоступна. Показатели не рассчитаны.")
+        available = history["state"] != LOST
+        share = (
+            format(h["share"], ".1f").replace(".", ",") + " %"
+            if available and h["share"] is not None
+            else "Нет данных"
         )
+        a, c, k = st.columns(3)
+        a.metric("Коммиты в периоде", h["count"] if available else "Нет данных")
+        c.metric("Авторы GitHub", h["users"] if available else "Нет данных")
+        k.metric("Доля ведущего автора", share)
+        if available:
+            c.caption("Учётные записи типа User")
+            k.caption(
+                f"{h['lead']} из {h['humans']} коммитов пользователей"
+                if h["humans"]
+                else "Нет коммитов пользователей для расчёта доли."
+            )
         st.subheader("Что проверить")
         for act in r["actions"]:
             st.markdown("**" + act["rule"] + "**")

@@ -398,6 +398,7 @@ def components(b, ob, action, package_only=False):
     s = b.settings
     obj = s["repo"] + " @ " + s["sha"]
     key = "package" if package_only else "sbom"
+    search = {} if package_only else b.value("sbom-search") or {}
     no = b.value("no-deps") or {}
     if key not in b.sources:
         if (
@@ -417,13 +418,20 @@ def components(b, ob, action, package_only=False):
                     ["no-deps"],
                 )
             ]
+        fact = (
+            search["fact"] + " Проверка полного состава по OSV не выполнялась."
+            if search
+            else "Состав компонентов этого выпуска не предоставлен. Проверка OSV не выполнялась."
+        )
         entry = ob(
             "composition",
             "Состав и проверка версий",
             LOST,
             obj,
-            "Состав компонентов этого выпуска не предоставлен. Проверка OSV не выполнялась.",
-            ["release" if "release" in b.sources else "target"],
+            fact,
+            ["release" if "release" in b.sources else "target"]
+            + (["sbom-search"] if search else []),
+            {"sbom_search": search} if search else None,
         )
         action(
             1,
@@ -482,6 +490,8 @@ def components(b, ob, action, package_only=False):
         basekeys = [key] + (
             ["release"] if released else ["sbom-proof"] if manual else []
         )
+        if search:
+            basekeys.append("sbom-search")
     queries = {}
     missing = 0
     for c in comps:
@@ -626,6 +636,8 @@ def components(b, ob, action, package_only=False):
         if matched
         else "Связь файла с выбранным выпуском не подтверждена."
     )
+    if search:
+        fact = search["fact"] + " " + fact
     if package_only:
         fact = (
             f"Отдельно указан пакет {comps[0].get('name')} {comps[0].get('version')}; запросов завершено: {finished} из {len(queries)}; действующих находок: {active}. "
@@ -655,6 +667,7 @@ def components(b, ob, action, package_only=False):
             withdrawn=withdrawn,
             matched=matched,
             versions=versions,
+            **({"sbom_search": search} if search else {}),
         ),
     )
     if not okay:

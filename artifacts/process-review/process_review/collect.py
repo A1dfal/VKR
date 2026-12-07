@@ -24,6 +24,7 @@ from .evidence import (
     stamp,
     when,
 )
+from .release_sbom import assets_of, download_release_asset, find_release_sbom
 
 GH = "https://api.github.com/repos/"
 CARD = "https://api.scorecard.dev/projects/github.com/"
@@ -156,6 +157,7 @@ def collect(
     manual=None,
     settings=None,
     reader=fetch,
+    asset_reader=download_release_asset,
     scorefile=None,
     focus_package=None,
 ):
@@ -192,7 +194,12 @@ def collect(
         release = reader(
             b, "release", base + "/releases/tags/" + quote(ref, safe=""), "github"
         )
-    if release and (not isinstance(release, dict) or release.get("tag_name") != ref):
+    if not (
+        isinstance(release, dict)
+        and release.get("tag_name") == ref
+        and release.get("published_at")
+        and not release.get("draft")
+    ):
         release = None
     if anchor == "release" and not (release and release.get("published_at")):
         raise ValueError(
@@ -240,23 +247,29 @@ def collect(
     reader(b, "scorecard", CARD + repo.lower(), "scorecard")
     if scorefile:
         b.add("scorecard-upload", "user:scorecard", scorefile, group="scorecard")
+    official_url = None
+    if sbom is None and release:
+        discovery, sbom, official_url = find_release_sbom(repo, release, asset_reader)
+        b.add(
+            "sbom-search",
+            f"https://github.com/{repo}/releases/tag/{quote(ref, safe='')}",
+            dump(discovery),
+            group="local",
+        )
     items = []
     if sbom is not None:
-        match = next(
-            (
-                a
-                for a in (release or {}).get("assets", [])
-                if a.get("digest", "") == "sha256:" + digest(sbom)
-            ),
-            None,
-        )
-        b.add(
-            "sbom",
-            match["browser_download_url"] if match else "user:sbom",
-            sbom,
-            group="sbom",
-        )
-        if proof:
+        if official_url is None:
+            checksum = "sha256:" + digest(sbom)
+            official_url = next(
+                (
+                    a.get("browser_download_url")
+                    for a in assets_of(release)
+                    if a.get("digest") == checksum
+                ),
+                None,
+            )
+        b.add("sbom", official_url or "user:sbom", sbom, group="sbom")
+        if proof and "sbom-search" not in b.sources:
             b.add(
                 "sbom-proof",
                 proof,

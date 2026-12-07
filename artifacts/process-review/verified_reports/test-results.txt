@@ -1,3 +1,21 @@
+test_assets_without_digest_or_from_another_tag_are_not_downloaded (test_release_sbom.ReleaseSBOM.test_assets_without_digest_or_from_another_tag_are_not_downloaded)
+Нельзя принять файл без контрольной суммы или со ссылкой на другой выпуск. ... ok
+test_checksum_mismatch_or_wrong_format_cannot_trigger_osv (test_release_sbom.ReleaseSBOM.test_checksum_mismatch_or_wrong_format_cannot_trigger_osv)
+Чужие байты и неподходящий формат не используются для запроса OSV. ... ok
+test_commit_input_does_not_infer_a_release (test_release_sbom.ReleaseSBOM.test_commit_input_does_not_infer_a_release)
+При вводе полного SHA программа не переносит состав другого объекта. ... ok
+test_download_interruption_preserves_other_findings (test_release_sbom.ReleaseSBOM.test_download_interruption_preserves_other_findings)
+Сбой скачивания оставляет причину в отчёте и сохраняет историю. ... ok
+test_multiple_candidates_are_left_for_manual_selection (test_release_sbom.ReleaseSBOM.test_multiple_candidates_are_left_for_manual_selection)
+Два варианта перечисляются, ни один из них автоматически не выбирается. ... ok
+test_published_sbom_is_linked_and_checked (test_release_sbom.ReleaseSBOM.test_published_sbom_is_linked_and_checked)
+SBOM издателя найден автоматически; проверены все семь версий OpenSecOps. ... ok
+test_redirect_is_limited_to_github_release_storage (test_release_sbom.ReleaseSBOM.test_redirect_is_limited_to_github_release_storage)
+Загрузка принимает перенаправление к хранилищу файлов GitHub. ... ok
+test_release_without_sbom_keeps_analysis_available (test_release_sbom.ReleaseSBOM.test_release_without_sbom_keeps_analysis_available)
+Выпуск GitHub CLI без SBOM даёт отчёт с причиной пропуска проверки состава. ... ok
+test_uploaded_file_takes_precedence (test_release_sbom.ReleaseSBOM.test_uploaded_file_takes_precedence)
+Ручной выбор проходит по прежнему пути даже при нескольких файлах выпуска. ... ok
 test_alias_withdrawal_pagination (test_review.Acceptance.test_alias_withdrawal_pagination)
 Две записи с общим псевдонимом составляют одну находку; переключение withdrawn не теряется. ... ok
 test_attestation_priority_and_scope (test_review.Acceptance.test_attestation_priority_and_scope)
@@ -40,6 +58,6 @@ test_tag_object_is_unambiguous (test_sources.SourceChecks.test_tag_object_is_una
 При публикации используется полный путь refs/tags, даже если есть одноимённая ветвь. ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.238s
+Ran 29 tests in 0.129s
 
 OK
